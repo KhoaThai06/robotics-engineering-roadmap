@@ -25,6 +25,7 @@ Mỗi tối **22:00 (giờ Việt Nam)** sẽ có 1 bài học mới (15–20 ph
 robotics-engineering-roadmap/
 ├── README.md
 ├── ROADMAP.md
+├── STM32F1_STANDARD.md
 └── notes/
     ├── 01-electronics-mcu-basics/
     ├── 02-actuators-sensors-power/
@@ -34,6 +35,10 @@ robotics-engineering-roadmap/
     ├── 06-ros2-perception-planning/
     └── 07-industrial-robots-plc-cell/
 ```
+
+## Quy chuẩn kiến trúc STM32F1 (`MY_LIB`)
+
+Mọi bài học và đoạn code thực hành trên **STM32F103** trong lộ trình này đều thống nhất dùng kiến trúc từ **Đồ án 1** (Keil MDK-ARM + **STM32F10x SPL V3.6.0**, tách `KeilC/Driver stm32f1/`, `MDK_ARM/`, và toàn bộ file chức năng đặt trong `MY_LIB/`). Xem chi tiết tại [STM32F1_STANDARD.md](STM32F1_STANDARD.md).
 
 ## Phương pháp học mỗi tối (15–20 phút)
 
