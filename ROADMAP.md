@@ -8,7 +8,7 @@ Mỗi tối **22:00 (Asia/Ho_Chi_Minh)**, một bài học chuyên sâu được
 
 ## Track 01 — Toán học, Động học & Động lực học Robot (`01-kinematics-dynamics`)
 
-- [ ] **01.** `01-kinematics-dynamics/01-homogeneous-transforms-se3` — Phép biến đổi thuần nhất SE(3), khung tọa độ & ma trận quay SO(3)
+- [x] **01.** `01-kinematics-dynamics/01-homogeneous-transforms-se3` — Phép biến đổi thuần nhất SE(3), khung tọa độ & ma trận quay SO(3) *(2026-12-30)* — [Xem bài](notes/01-kinematics-dynamics/2026-12-30-homogeneous-transforms-se3.md)
 - [ ] **02.** `01-kinematics-dynamics/02-rotation-representations-quaternions` — Biểu diễn góc quay: Euler, Roll-Pitch-Yaw, Axis-Angle & Quaternion (tránh Gimbal Lock)
 - [ ] **03.** `01-kinematics-dynamics/03-forward-kinematics-dh-parameters` — Động học thuận (Forward Kinematics) với bảng Denavit-Hartenberg (Standard & Modified DH)
 - [ ] **04.** `01-kinematics-dynamics/04-forward-kinematics-poe-screw-theory` — Động học thuận bằng Product of Exponentials (PoE) & Screw Theory
