@@ -91,40 +91,282 @@ Cụ thể bên trong chip khi bạn vừa cắm điện:
 
 ---
 
-## 4. Ví dụ code C đầu tiên (chú thích từng dòng cho người mới)
+## 4. Tổ chức code STM32F1 chuẩn `MY_LIB` (theo kiến trúc Đồ án 1)
 
-Đoạn code dưới đây minh họa cấu trúc kinh điển của một chương trình vi điều khiển (ví dụ nháy đèn LED báo robot còn sống — *heartbeat LED*):
+Thay vì nhồi tất cả vào một file `main.c` khổng lồ (rất khó sửa khi robot lớn dần), toàn bộ các bài học dùng **STM32F103** trong lộ trình này đều dùng chuẩn **Keil MDK-ARM + thư viện STM32F10x SPL V3.6.0** giống hệt **Đồ án 1** (xem [STM32F1_STANDARD.md](../../STM32F1_STANDARD.md)):
+
+```text
+bai01_mcu_led/
+├── KeilC/Driver stm32f1/       # Thu vien CMSIS, SPL V3.6.0 va stm32f10x_it.c
+├── MDK_ARM/
+│   ├── main.h                  # Anh xa chan CONG_*, CHAN_*
+│   └── main.c                  # Ngan gon: khoi tao + while (1)
+└── MY_LIB/                     # TOAN BO file chuc nang dat o day
+    ├── bsp/
+    │   ├── bsp_config.h        # Khai bao khoi tao phan cung tap trung
+    │   └── bsp_config.c
+    └── led/
+        ├── led.h               # Driver dieu khien LED (vi du dau tien)
+        └── led.c
+```
+
+> Lưu ý: Trong các file code `.c` / `.h`, comment được viết bằng **tiếng Việt không dấu (ASCII)** để tránh lỗi font khi biên dịch bằng Keil C.
+
+### (a) `MDK_ARM/main.h` — Đặt tên chân rõ ràng
 
 ```c
-#include <stdint.h> // Thư viện cung cấp kiểu số nguyên rõ kích thước (uint8_t, uint32_t...)
+/**
+ * @file    main.h
+ * @brief   Anh xa chan GPIO cho board STM32F103 (theo quy chuan Do an 1).
+ */
 
-// Hàm giả lập bật/tắt chân LED (khi học STM32/ESP32 sẽ thay bằng hàm phần cứng thật)
-void set_led_pin(uint8_t state);
-void delay_ms(uint32_t ms);
+#ifndef __MAIN_H
+#define __MAIN_H
 
-// Biến toàn cục đặt ngoài hàm main -> được cấp phát trong RAM
-uint32_t blink_count = 0;
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-int main(void) {
-    // --- BƯỚC 1: KHỞI TẠO (chỉ chạy 1 lần khi vừa bật nguồn) ---
-    // Sau này ở bài GPIO & Clock, bạn sẽ bật Clock và đặt chân LED là OUTPUT tại đây.
+#include "stm32f10x.h"
+#include <stdint.h>
 
-    // --- BƯỚC 2: VÒNG LẶP VÔ TẬN (robot sống bao lâu chạy bấy lâu) ---
-    while (1) {
-        set_led_pin(1);      // Xuất điện 3.3V ra chân -> LED sáng
-        delay_ms(500);       // Chờ 500 ms (nửa giây)
+#define CONG_LED        GPIOB
+#define CHAN_LED        GPIO_Pin_12
 
-        set_led_pin(0);      // Kéo chân về 0V -> LED tắt
-        delay_ms(500);       // Chờ 500 ms
+#ifdef __cplusplus
+}
+#endif
 
-        blink_count++;       // Tăng bộ đếm trong RAM (mất khi tắt nguồn)
+#endif
+```
+
+### (b) `MY_LIB/bsp/bsp_config.h` và `bsp_config.c` — Khởi tạo phần cứng tập trung
+
+```c
+/**
+ * @file    bsp_config.h
+ * @brief   Khoi tao ngoai vi STM32F103 (SysTick 1 ms, GPIO) bang SPL V3.6.0.
+ */
+
+#ifndef __BSP_CONFIG_H
+#define __BSP_CONFIG_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include "main.h"
+
+void     BSP_KhoiTao(void);
+void     BSP_KhoiTaoSysTick(void);
+void     BSP_TangMs(void);
+uint32_t BSP_LayMs(void);
+void     BSP_TreMs(uint32_t ms);
+void     BSP_KhoiTaoGPIO(void);
+void     BSP_BaoLoi(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
+```
+
+```c
+/**
+ * @file    bsp_config.c
+ * @brief   Cai dat Clock SysTick 1 kHz va GPIO bang SPL V3.6.0.
+ */
+
+#include "bsp_config.h"
+
+#define TAN_SO_SYSTICK_HZ   1000
+
+/* Bien dem nam trong RAM, phai co volatile vi duoc sua trong ngat SysTick */
+static volatile uint32_t s_he_thong_ms = 0;
+
+void BSP_KhoiTao(void)
+{
+    NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);
+    BSP_KhoiTaoSysTick();
+    BSP_KhoiTaoGPIO();
+}
+
+void BSP_KhoiTaoSysTick(void)
+{
+    SystemCoreClockUpdate();
+    if (SysTick_Config(SystemCoreClock / TAN_SO_SYSTICK_HZ) != 0)
+    {
+        BSP_BaoLoi();
     }
+}
 
-    // Không bao giờ chạy xuống đây trên vi điều khiển
+void BSP_TangMs(void)
+{
+    s_he_thong_ms = s_he_thong_ms + 1;
+}
+
+uint32_t BSP_LayMs(void)
+{
+    return s_he_thong_ms;
+}
+
+void BSP_TreMs(uint32_t ms)
+{
+    uint32_t bat_dau = BSP_LayMs();
+    while ((BSP_LayMs() - bat_dau) < ms)
+    {
+    }
+}
+
+void BSP_KhoiTaoGPIO(void)
+{
+    GPIO_InitTypeDef gpio;
+
+    /* Bat Clock cho AFIO va GPIOB (quen buoc nay chan se khong hoat dong!) */
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_AFIO | RCC_APB2Periph_GPIOB, ENABLE);
+    GPIO_PinRemapConfig(GPIO_Remap_SWJ_JTAGDisable, ENABLE); /* Giu SWD de nap code */
+
+    GPIO_ResetBits(CONG_LED, CHAN_LED);
+    gpio.GPIO_Pin   = CHAN_LED;
+    gpio.GPIO_Mode  = GPIO_Mode_Out_PP;
+    gpio.GPIO_Speed = GPIO_Speed_2MHz;
+    GPIO_Init(CONG_LED, &gpio);
+}
+
+void BSP_BaoLoi(void)
+{
+    __disable_irq();
+    while (1)
+    {
+    }
 }
 ```
 
-**Quan sát quan trọng:** Biến `blink_count` nằm trên **RAM** nên mỗi lần rút điện cắm lại, nó tự quay về `0`. Còn bản thân **câu lệnh chương trình** nằm trong **Flash** nên rút điện cắm lại LED vẫn tự động nháy!
+### (c) `MY_LIB/led/led.h` và `led.c` — Module chức năng đầu tiên
+
+```c
+/**
+ * @file    led.h
+ * @brief   Driver dieu khien LED bao trang thai tren STM32F103.
+ */
+
+#ifndef __LED_H
+#define __LED_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include "main.h"
+#include <stdint.h>
+
+typedef struct {
+    GPIO_TypeDef *cong;
+    uint16_t      chan;
+    uint8_t       trang_thai;
+} Led_t;
+
+void Led_KhoiTao(Led_t *led, GPIO_TypeDef *cong, uint16_t chan);
+void Led_DatTrangThai(Led_t *led, uint8_t bat);
+void Led_DaoTrangThai(Led_t *led);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
+```
+
+```c
+/**
+ * @file    led.c
+ * @brief   Cai dat driver LED bang SPL V3.6.0.
+ */
+
+#include "led.h"
+
+void Led_KhoiTao(Led_t *led, GPIO_TypeDef *cong, uint16_t chan)
+{
+    if (led == 0 || cong == 0)
+    {
+        return;
+    }
+    led->cong = cong;
+    led->chan = chan;
+    Led_DatTrangThai(led, 0);
+}
+
+void Led_DatTrangThai(Led_t *led, uint8_t bat)
+{
+    if (led == 0)
+    {
+        return;
+    }
+    led->trang_thai = (bat != 0) ? 1 : 0;
+    if (led->trang_thai != 0)
+    {
+        GPIO_SetBits(led->cong, led->chan);   /* Xuat 3.3V */
+    }
+    else
+    {
+        GPIO_ResetBits(led->cong, led->chan); /* Keo ve 0V */
+    }
+}
+
+void Led_DaoTrangThai(Led_t *led)
+{
+    if (led == 0)
+    {
+        return;
+    }
+    Led_DatTrangThai(led, (led->trang_thai == 0) ? 1 : 0);
+}
+```
+
+### (d) `KeilC/Driver stm32f1/stm32f10x_it.c` — Ngắt mỏng
+
+```c
+#include "stm32f10x_it.h"
+#include "bsp_config.h"
+
+/** @brief Ngat nhip he thong 1 ms cap nhat dong ho thoi gian thuc. */
+void SysTick_Handler(void)
+{
+    BSP_TangMs();
+}
+```
+
+### (e) `MDK_ARM/main.c` — Ngắn gọn và rõ ràng
+
+```c
+/**
+ * @file    main.c
+ * @brief   Chuong trinh nhay LED PB12 tren STM32F103 theo kien truc MY_LIB.
+ */
+
+#include "main.h"
+#include "bsp_config.h"
+#include "led.h"
+
+static Led_t    s_led_bao;
+static uint32_t s_so_lan_nhay = 0; /* Nam trong RAM -> mat khi tat nguon */
+
+int main(void)
+{
+    BSP_KhoiTao();
+    Led_KhoiTao(&s_led_bao, CONG_LED, CHAN_LED);
+
+    while (1)
+    {
+        Led_DaoTrangThai(&s_led_bao);
+        s_so_lan_nhay = s_so_lan_nhay + 1;
+        BSP_TreMs(500); /* Bai 05 se thay bang Timer/SysTick khong chan */
+    }
+}
+```
+
+**Quan sát quan trọng:** Biến `s_so_lan_nhay` và `s_he_thong_ms` nằm trên **RAM** nên mỗi lần rút điện cắm lại sẽ quay về `0`. Còn bản thân **mã máy của chương trình** nằm trong **Flash** nên bật nguồn lại LED vẫn tự động nháy!
 
 ---
 
