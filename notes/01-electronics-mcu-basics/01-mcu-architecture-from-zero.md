@@ -1,6 +1,5 @@
 # 01. Vi điều khiển (MCU) là gì? CPU, Flash, RAM, Clock và vòng đời 1 dòng code C
 
-- **Ngày:** 2026-12-30
 - **Giai đoạn 1:** `01-electronics-mcu-basics` — Điện tử cơ bản & Vi điều khiển từ con số 0
 - **Thời lượng đọc:** ~15 phút
 

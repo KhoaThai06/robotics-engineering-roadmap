@@ -49,9 +49,9 @@ Mọi bài học và đoạn code thực hành trên **STM32F103** trong lộ tr
 
 ## Bài học gần nhất
 
-| Ngày | Track | Chủ đề | Ghi chú |
+| Bài | Track | Chủ đề | Ghi chú |
 | :--- | :--- | :--- | :--- |
-| 2026-12-30 | `01-electronics-mcu-basics` | Vi điều khiển (MCU) là gì? CPU, Flash, RAM, Clock và vòng đời 1 dòng code C | [Xem bài](notes/01-electronics-mcu-basics/2026-12-30-mcu-architecture-from-zero.md) |
+| 01 | `01-electronics-mcu-basics` | Vi điều khiển (MCU) là gì? CPU, Flash, RAM, Clock và vòng đời 1 dòng code C | [Xem bài](notes/01-electronics-mcu-basics/01-mcu-architecture-from-zero.md) |
 
 ## Tài liệu tham khảo xuyên suốt
 

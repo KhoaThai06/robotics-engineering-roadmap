@@ -1,6 +1,6 @@
 # Lộ trình 66 Bài từ Con số 0 — Kỹ sư Robot & Robot Công nghiệp
 
-Lộ trình học từ nền tảng **Điện tử & Vi điều khiển** đi lên **Động cơ, Điều khiển, Mạng Công nghiệp, Động học 3D, ROS 2, Thị giác Máy và Triển khai Cell Robot nhà máy**. Mỗi tối **22:00 (Asia/Ho_Chi_Minh)**, một bài học dễ hiểu dành cho người mới được bổ sung vào `notes/<track>/YYYY-MM-DD-<slug>.md` và đánh dấu hoàn thành bên dưới.
+Lộ trình học từ nền tảng **Điện tử & Vi điều khiển** đi lên **Động cơ, Điều khiển, Mạng Công nghiệp, Động học 3D, ROS 2, Thị giác Máy và Triển khai Cell Robot nhà máy**. Mỗi tối **22:00 (Asia/Ho_Chi_Minh)**, một bài học dễ hiểu dành cho người mới được bổ sung vào `notes/<track>/<NN>-<slug>.md` và đánh dấu hoàn thành bên dưới.
 
 > Quy ước trạng thái: `- [ ]` chưa học · `- [x]` đã xuất bản ghi chú
 
@@ -8,7 +8,7 @@ Lộ trình học từ nền tảng **Điện tử & Vi điều khiển** đi l�
 
 ## Giai đoạn 1 — Điện tử cơ bản & Vi điều khiển từ con số 0 (`01-electronics-mcu-basics`)
 
-- [x] **01.** `01-electronics-mcu-basics/01-mcu-architecture-from-zero` — Vi điều khiển (MCU) là gì? CPU, Flash, RAM, Clock và vòng đời 1 dòng code C chạy trên phần cứng *(2026-12-30)* — [Xem bài](notes/01-electronics-mcu-basics/2026-12-30-mcu-architecture-from-zero.md)
+- [x] **01.** `01-electronics-mcu-basics/01-mcu-architecture-from-zero` — Vi điều khiển (MCU) là gì? CPU, Flash, RAM, Clock và vòng đời 1 dòng code C — [Xem bài](notes/01-electronics-mcu-basics/01-mcu-architecture-from-zero.md)
 - [ ] **02.** `01-electronics-mcu-basics/02-basic-electronics-for-robotics` — Điện tử căn bản cho robot: Điện áp, Dòng điện, Định luật Ohm, Pull-up/Pull-down & bảo vệ chân GPIO
 - [ ] **03.** `01-electronics-mcu-basics/03-c-programming-for-embedded` — Lập trình C cho nhúng từ đầu: Kiểu dữ liệu `uint8_t/int32_t`, Bitwise (`& | ^ << >>`), `volatile` & con trỏ cơ bản
 - [ ] **04.** `01-electronics-mcu-basics/04-gpio-digital-io-debouncing` — GPIO Input/Output: Điều khiển LED/Relay, đọc nút nhấn & chống dội phím (Debouncing) bằng phần mềm
