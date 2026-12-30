@@ -1,21 +1,23 @@
-# Robotics & Industrial Robotics Engineering Roadmap
+# Robotics & Industrial Robotics Engineering Roadmap (From Zero)
 
-Kho ghi chú học tập có cấu trúc dành cho **Kỹ sư Robot & Robot Công nghiệp (Robotics & Industrial Robotics Engineer)** — mỗi ngày một chủ đề thực chiến (15–20 phút đọc), bao gồm lý thuyết nền tảng, công thức toán học, sơ đồ kiến trúc, code mẫu (C++ / Python / STM32 / ROS 2 / IEC 61131-3 ST), lỗi thường gặp ngoài nhà máy và câu hỏi tự kiểm tra.
+Kho ghi chú học tập **từ con số 0** dành cho **Kỹ sư Robot & Robot Công nghiệp (Robotics & Industrial Robotics Engineer)** — bắt đầu từ **điện tử cơ bản & vi điều khiển (MCU)**, đi dần qua động cơ, cảm biến, điều khiển PID, truyền thông công nghiệp (CAN/EtherCAT/PLC), toán 3D & động học, ROS 2, thị giác máy cho đến triển khai cell robot thực tế trong nhà máy.
+
+Mỗi tối **22:00 (giờ Việt Nam)** sẽ có 1 bài học mới (15–20 phút đọc), ưu tiên giải thích trực quan bằng ví dụ đời thường trước khi đi vào công thức và code mẫu.
 
 ## Tiến độ tổng quan
 
-- **Hoàn thành:** `1 / 60` bài
+- **Hoàn thành:** `1 / 66` bài
 - **Lộ trình chi tiết:** Xem [ROADMAP.md](ROADMAP.md)
 
-| Track | Chủ đề | Tiến độ |
-| :--- | :--- | :---: |
-| `01-kinematics-dynamics` | Toán học, Động học & Động lực học Robot | 1 / 9 |
-| `02-motion-control` | Điều khiển Chuyển động & Ước lượng Trạng thái | 0 / 9 |
-| `03-embedded-fieldbus` | Nhúng, Truyền động & Mạng Truyền thông Công nghiệp | 0 / 10 |
-| `04-ros2-simulation` | ROS 2 & Mô phỏng Vật lý | 0 / 8 |
-| `05-perception-slam` | Thị giác Máy, SLAM & Hoạch định Đường đi | 0 / 8 |
-| `06-industrial-robotics` | Robot Công nghiệp, PLC & Tích hợp Cell Tự động | 0 / 9 |
-| `07-robotics-software` | Phần mềm Robot C++/Python & Hệ thống Thời gian thực | 0 / 7 |
+| Giai đoạn | Track | Nội dung chính | Tiến độ |
+| :---: | :--- | :--- | :---: |
+| 1 | `01-electronics-mcu-basics` | Điện tử cơ bản & Vi điều khiển từ con số 0 | 1 / 12 |
+| 2 | `02-actuators-sensors-power` | Động cơ, Cảm biến, Mạch công suất & Cơ khí cơ bản | 0 / 10 |
+| 3 | `03-control-theory-from-scratch` | Lý thuyết Điều khiển từ trực quan đến thực chiến | 0 / 10 |
+| 4 | `04-industrial-communication` | Truyền thông Robot & Mạng Công nghiệp | 0 / 7 |
+| 5 | `05-math-kinematics-dynamics` | Toán học 3D, Động học & Động lực học Robot | 0 / 9 |
+| 6 | `06-ros2-perception-planning` | ROS 2, Mô phỏng, Thị giác Máy & Hoạch định Đường đi | 0 / 10 |
+| 7 | `07-industrial-robots-plc-cell` | Robot Công nghiệp, PLC & Triển khai Cell Nhà máy | 0 / 8 |
 
 ## Cấu trúc thư mục
 
@@ -24,32 +26,32 @@ robotics-engineering-roadmap/
 ├── README.md
 ├── ROADMAP.md
 └── notes/
-    ├── 01-kinematics-dynamics/
-    ├── 02-motion-control/
-    ├── 03-embedded-fieldbus/
-    ├── 04-ros2-simulation/
-    ├── 05-perception-slam/
-    ├── 06-industrial-robotics/
-    └── 07-robotics-software/
+    ├── 01-electronics-mcu-basics/
+    ├── 02-actuators-sensors-power/
+    ├── 03-control-theory-from-scratch/
+    ├── 04-industrial-communication/
+    ├── 05-math-kinematics-dynamics/
+    ├── 06-ros2-perception-planning/
+    └── 07-industrial-robots-plc-cell/
 ```
 
 ## Phương pháp học mỗi tối (15–20 phút)
 
-1. Đọc phần **Mục tiêu & Lý thuyết** để nắm bản chất vật lý và phương trình chính.
-2. Chạy thử hoặc phân tích **Ví dụ code thực chiến** để hiểu cách triển khai trên phần cứng / ROS 2.
-3. Đọc kỹ mục **Lỗi thường gặp trên robot công nghiệp thực tế** để tránh bẫy khi làm đồ án hoặc đi làm.
-4. Tự trả lời **3 câu hỏi kiểm tra** trước khi mở gợi ý đáp án.
+1. Đọc phần **Ví dụ đời thường & Giải thích trực quan** để hiểu *tại sao cần khái niệm này*.
+2. Xem **Sơ đồ khối** và **Code mẫu** từng dòng (mọi thuật ngữ đều được giải thích ngay lần đầu xuất hiện).
+3. Ghi nhớ **Lỗi người mới hay gặp** khi làm mạch/code thật.
+4. Tự trả lời **3 câu hỏi tự kiểm tra** trước khi bấm mở gợi ý đáp án.
 
 ## Bài học gần nhất
 
 | Ngày | Track | Chủ đề | Ghi chú |
 | :--- | :--- | :--- | :--- |
-| 2026-12-30 | `01-kinematics-dynamics` | Phép biến đổi thuần nhất SE(3), khung tọa độ & ma trận quay SO(3) | [Xem bài](notes/01-kinematics-dynamics/2026-12-30-homogeneous-transforms-se3.md) |
+| 2026-12-30 | `01-electronics-mcu-basics` | Vi điều khiển (MCU) là gì? CPU, Flash, RAM, Clock và vòng đời 1 dòng code C | [Xem bài](notes/01-electronics-mcu-basics/2026-12-30-mcu-architecture-from-zero.md) |
 
 ## Tài liệu tham khảo xuyên suốt
 
-- Kevin M. Lynch & Frank C. Park — *Modern Robotics: Mechanics, Planning, and Control*
-- Bruno Siciliano et al. — *Robotics: Modelling, Planning and Control*
-- John J. Craig — *Introduction to Robotics: Mechanics and Control*
-- ROS 2 Documentation & MoveIt 2 / Nav2 Documentation
-- ISO 10218-1/2 & ISO/TS 15066 (Industrial & Collaborative Robot Safety)
+- STMicroelectronics Reference Manuals & Application Notes (STM32)
+- Espressif ESP-IDF Programming Guide (ESP32)
+- Elecia White — *Making Embedded Systems*
+- Kevin M. Lynch & Frank C. Park — *Modern Robotics* (dùng ở Giai đoạn 5)
+- ROS 2 Documentation & ISO 10218-1/2 (dùng ở Giai đoạn 6–7)
