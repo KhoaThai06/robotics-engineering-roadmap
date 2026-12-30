@@ -4,12 +4,12 @@ Kho ghi chú học tập có cấu trúc dành cho **Kỹ sư Robot & Robot Côn
 
 ## Tiến độ tổng quan
 
-- **Hoàn thành:** `0 / 60` bài
+- **Hoàn thành:** `1 / 60` bài
 - **Lộ trình chi tiết:** Xem [ROADMAP.md](ROADMAP.md)
 
 | Track | Chủ đề | Tiến độ |
 | :--- | :--- | :---: |
-| `01-kinematics-dynamics` | Toán học, Động học & Động lực học Robot | 0 / 9 |
+| `01-kinematics-dynamics` | Toán học, Động học & Động lực học Robot | 1 / 9 |
 | `02-motion-control` | Điều khiển Chuyển động & Ước lượng Trạng thái | 0 / 9 |
 | `03-embedded-fieldbus` | Nhúng, Truyền động & Mạng Truyền thông Công nghiệp | 0 / 10 |
 | `04-ros2-simulation` | ROS 2 & Mô phỏng Vật lý | 0 / 8 |
@@ -44,7 +44,7 @@ robotics-engineering-roadmap/
 
 | Ngày | Track | Chủ đề | Ghi chú |
 | :--- | :--- | :--- | :--- |
-| — | — | *Chưa có bài học nào — bài 01 sẽ được xuất bản ở lần chạy đầu tiên.* | — |
+| 2026-12-30 | `01-kinematics-dynamics` | Phép biến đổi thuần nhất SE(3), khung tọa độ & ma trận quay SO(3) | [Xem bài](notes/01-kinematics-dynamics/2026-12-30-homogeneous-transforms-se3.md) |
 
 ## Tài liệu tham khảo xuyên suốt
 
