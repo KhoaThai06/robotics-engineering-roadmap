@@ -9,7 +9,7 @@ Lộ trình học từ nền tảng **Điện tử & Vi điều khiển** đi l�
 ## Giai đoạn 1 — Điện tử cơ bản & Vi điều khiển từ con số 0 (`01-electronics-mcu-basics`)
 
 - [x] **01.** `01-electronics-mcu-basics/01-mcu-architecture-from-zero` — Vi điều khiển (MCU) là gì? CPU, Flash, RAM, Clock và vòng đời 1 dòng code C — [Xem bài](notes/01-electronics-mcu-basics/01-mcu-architecture-from-zero.md)
-- [ ] **02.** `01-electronics-mcu-basics/02-basic-electronics-for-robotics` — Điện tử căn bản cho robot: Điện áp, Dòng điện, Định luật Ohm, Pull-up/Pull-down & bảo vệ chân GPIO
+- [x] **02.** `01-electronics-mcu-basics/02-basic-electronics-for-robotics` — Điện tử căn bản cho robot: Điện áp, Dòng điện, Định luật Ohm, Pull-up/Pull-down & bảo vệ chân GPIO — [Xem bài](notes/01-electronics-mcu-basics/02-basic-electronics-for-robotics.md)
 - [ ] **03.** `01-electronics-mcu-basics/03-c-programming-for-embedded` — Lập trình C cho nhúng từ đầu: Kiểu dữ liệu `uint8_t/int32_t`, Bitwise (`& | ^ << >>`), `volatile` & con trỏ cơ bản
 - [ ] **04.** `01-electronics-mcu-basics/04-gpio-digital-io-debouncing` — GPIO Input/Output: Điều khiển LED/Relay, đọc nút nhấn & chống dội phím (Debouncing) bằng phần mềm
 - [ ] **05.** `01-electronics-mcu-basics/05-timers-counters-interrupts` — Timer & Ngắt (Interrupt): Tại sao không được dùng `delay()` trong robot và cách tạo chu kỳ lấy mẫu chuẩn
