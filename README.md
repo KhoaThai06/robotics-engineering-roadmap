@@ -6,12 +6,12 @@ Mỗi tối **22:00 (giờ Việt Nam)** sẽ có 1 bài học mới (15–20 ph
 
 ## Tiến độ tổng quan
 
-- **Hoàn thành:** `2 / 66` bài
+- **Hoàn thành:** `3 / 66` bài
 - **Lộ trình chi tiết:** Xem [ROADMAP.md](ROADMAP.md)
 
 | Giai đoạn | Track | Nội dung chính | Tiến độ |
 | :---: | :--- | :--- | :---: |
-| 1 | `01-electronics-mcu-basics` | Điện tử cơ bản & Vi điều khiển từ con số 0 | 2 / 12 |
+| 1 | `01-electronics-mcu-basics` | Điện tử cơ bản & Vi điều khiển từ con số 0 | 3 / 12 |
 | 2 | `02-actuators-sensors-power` | Động cơ, Cảm biến, Mạch công suất & Cơ khí cơ bản | 0 / 10 |
 | 3 | `03-control-theory-from-scratch` | Lý thuyết Điều khiển từ trực quan đến thực chiến | 0 / 10 |
 | 4 | `04-industrial-communication` | Truyền thông Robot & Mạng Công nghiệp | 0 / 7 |
@@ -51,6 +51,7 @@ Mọi bài học và đoạn code thực hành trên **STM32F103** trong lộ tr
 
 | Bài | Track | Chủ đề | Ghi chú |
 | :--- | :--- | :--- | :--- |
+| 03 | `01-electronics-mcu-basics` | Lập trình C cho nhúng từ đầu: Kiểu dữ liệu `uint8_t/int32_t`, Bitwise (`& \| ^ << >>`), `volatile` & con trỏ cơ bản | [Xem bài](notes/01-electronics-mcu-basics/03-c-programming-for-embedded.md) |
 | 02 | `01-electronics-mcu-basics` | Điện tử căn bản cho robot: Điện áp, Dòng điện, Định luật Ohm, Pull-up/Pull-down & bảo vệ chân GPIO | [Xem bài](notes/01-electronics-mcu-basics/02-basic-electronics-for-robotics.md) |
 | 01 | `01-electronics-mcu-basics` | Vi điều khiển (MCU) là gì? CPU, Flash, RAM, Clock và vòng đời 1 dòng code C | [Xem bài](notes/01-electronics-mcu-basics/01-mcu-architecture-from-zero.md) |
 
